@@ -1,0 +1,162 @@
+[
+  {
+    "name": "Premier League",
+    "country": "England",
+    "flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+    "founded": 1992,
+    "teams": 20,
+    "tagline": "The most physically intense, analytically mature league in the world",
+    "tactical_identity": "The Premier League is defined by high tempo, vertical pressing, and physical duels. More teams run a high press here than in any other top league, and the pace of transitions is relentless. Positional play (Arsenal, City) and gegenpressing (Liverpool) coexist with direct counter-attacking sides, making it the most tactically diverse league to analyse.",
+    "data_personality": "The PL produces the highest xG per game of any top-five league, driven by the volume of transitions and set pieces. PPDA is low across the board, indicating league-wide press intensity. Progressive carry rates are the highest in Europe, reflecting how much of the game is played in open space.",
+    "high_metrics": ["xG per game", "PPDA (pressing intensity)", "Progressive carries", "Set piece frequency", "Sprint distance"],
+    "low_metrics": ["Possession % (mid-table teams)", "Pass completion % vs other leagues"],
+    "key_teams": [
+      {
+        "name": "Arsenal",
+        "badge": "🔴",
+        "why": "The highest OBV and press-trigger precision in the league. Arteta's system produces the most analytically measurable positional patterns outside of Man City."
+      },
+      {
+        "name": "Manchester City",
+        "badge": "🔵",
+        "why": "The benchmark for field tilt and positional play data. City's pass networks, build-up shape transformations, and PPDA figures set the reference point for every analyst in the league."
+      },
+      {
+        "name": "Liverpool",
+        "badge": "🔴",
+        "why": "The gold standard for gegenpressing data. Their high turnover rate and 6-second recovery window metrics are the most studied pressing dataset in the world, thanks to StatsBomb open data."
+      }
+    ],
+    "analytics_landscape": "The most advanced analytics ecosystem in football. Liverpool (Ian Graham era), Arsenal, Brentford, and Manchester City all run sophisticated ML-driven recruitment and tactical analysis. Brentford famously used data models to build a promoted side on a fraction of rivals' budgets. StatsBomb open data is heavily weighted toward PL matches.",
+    "ai_agent_angle": "The PL is the richest training ground for football AI agents. StatsBomb open data includes full event logs for multiple PL seasons, making it the default dataset for any agent learning pressing patterns, pass network analysis, or xG modelling. If you are building a football AI agent, start here.",
+    "fun_fact": "The Premier League averages over 2.8 xG per game, the highest of any top-five league. In 2022/23, there were more 90-plus minute winners than in any other season in European football history."
+  },
+  {
+    "name": "La Liga",
+    "country": "Spain",
+    "flag": "🇪🇸",
+    "founded": 1929,
+    "teams": 20,
+    "tagline": "The birthplace of positional play, where passing networks reveal everything",
+    "tactical_identity": "La Liga is the spiritual home of Juego de Posición. Teams here prioritise ball retention, half-space occupation, and short build-up over physicality. The pace is slower and more deliberate than the PL, but the spatial and passing patterns are the most complex in world football, making it the richest league for pass network and pitch control analysis.",
+    "data_personality": "La Liga produces the highest possession and pass completion figures of any major league. Field tilt scores for the top sides are consistently above 60%. xG per game is lower than the PL, reflecting fewer direct transitions, but shot quality is higher, with PSxG values among the best in Europe.",
+    "high_metrics": ["Possession %", "Pass completion %", "Field tilt (top teams)", "PSxG (shot quality)", "Pass network complexity"],
+    "low_metrics": ["PPDA (less pressing than PL/Bundesliga)", "Sprint distance", "Long ball frequency"],
+    "key_teams": [
+      {
+        "name": "FC Barcelona",
+        "badge": "🔵🔴",
+        "why": "The reference club for positional play data. Javier Fernández, their lead data scientist, built VAEP models on Barcelona event data. Pedri and Yamal's pass network centrality figures are historically unprecedented for their ages."
+      },
+      {
+        "name": "Real Madrid",
+        "badge": "⚪",
+        "why": "The most efficient transition side in Europe under Ancelotti. Their xT gained in counter-attack sequences is unmatched, making them the best case study for low-possession, high-efficiency data patterns."
+      },
+      {
+        "name": "Atletico Madrid",
+        "badge": "🔴⚪",
+        "why": "The extreme low-block reference point. Their compactness metrics and defensive line height trade-offs produce the tightest bounding boxes in the league, a perfect AI agent training case for defensive shape analysis."
+      }
+    ],
+    "analytics_landscape": "Barcelona and Real Madrid run strong analytics departments. Barcelona's partnership with researchers like Javier Fernández has produced some of the most cited papers in football analytics. The Spanish football federation has also invested in performance data infrastructure, and La Liga data is well represented in StatsBomb commercial datasets.",
+    "ai_agent_angle": "La Liga is the best league for training pass network and positional play AI agents. The high touch volume, consistent formation structures, and extreme possession stats make it ideal for sequence models. Pedri's data, available across multiple competitions, is a benchmark dataset for midfielder profiling.",
+    "fun_fact": "La Liga teams average over 550 passes per game, the highest of any major league. In 2023/24, Barcelona's Pedri had a pass completion rate of 92.4% under sustained pressure, a figure most defensive midfielders in other leagues would envy."
+  },
+  {
+    "name": "Bundesliga",
+    "country": "Germany",
+    "flag": "🇩🇪",
+    "founded": 1963,
+    "teams": 18,
+    "tagline": "The birthplace of gegenpressing, where transitions happen faster than anywhere else",
+    "tactical_identity": "The Bundesliga is the most vertical and transition-heavy of the top-five leagues. Gegenpressing was born here under Jürgen Klopp at Borussia Dortmund, and the league's DNA remains built around winning the ball high and attacking immediately. Compact pressing systems, high defensive lines, and rapid counter-attacks define the tactical landscape.",
+    "data_personality": "The Bundesliga produces the highest average sprint distance per game and the fastest transition sequences of any major league. PPDA is consistently low (high press intensity), and xT gained in the first five seconds after ball recovery is the highest metric of its kind in Europe. Fewer teams than average maintain sustained possession.",
+    "high_metrics": ["Sprint distance per game", "xT gained in transition", "PPDA (pressing)", "High turnovers", "Gegenpressing success rate"],
+    "low_metrics": ["Possession % (non-Bayern teams)", "Pass completion %", "Build-up shape complexity"],
+    "key_teams": [
+      {
+        "name": "Bayer Leverkusen",
+        "badge": "🔴⚫",
+        "why": "Xabi Alonso's unbeaten 2023/24 side produced historically unique late-comeback data. Their pressing and transition metrics combined with injury-time goal patterns make them the most analytically unusual Bundesliga side ever recorded."
+      },
+      {
+        "name": "Bayern Munich",
+        "badge": "🔴",
+        "why": "The possession outlier in a transition league. Bayern's field tilt and pass network data stand apart from every other Bundesliga side, making them the reference point for cross-league comparison studies."
+      },
+      {
+        "name": "RB Leipzig",
+        "badge": "🔴⚪",
+        "why": "The Red Bull data-driven model in action. Leipzig use analytics at every level from recruitment to in-game pressing triggers. Their high-line, high-press system produces the most consistent PPDA figures in the league outside of Bayern."
+      }
+    ],
+    "analytics_landscape": "The Bundesliga has a strong analytics culture seeded by the Red Bull network (Leipzig, Salzburg) and Klopp's legacy at Dortmund. RB Leipzig are widely considered the most data-driven club in Germany. The DFL operates its own tracking data infrastructure and makes aggregate league data available for research.",
+    "ai_agent_angle": "The Bundesliga is the best league for training transition and pressing AI agents. The speed of play means event sequences are shorter and more decisive, making Markov chain and VAEP-style models particularly effective. The Red Bull network's recruitment methodology is a blueprint for data-driven AI scouting agents.",
+    "fun_fact": "Bundesliga players cover an average of 118 km per game collectively, more than any other top-five league. Klopp's Dortmund sides from 2011 to 2015 are still used as the canonical training data for gegenpressing detection models."
+  },
+  {
+    "name": "Serie A",
+    "country": "Italy",
+    "flag": "🇮🇹",
+    "founded": 1929,
+    "teams": 20,
+    "tagline": "The most tactically nuanced league, where defensive structure is a science",
+    "tactical_identity": "Serie A is the most tactically complex and defensively sophisticated league in the world. Italian football culture rewards disciplined defensive shape, man-to-man marking hybrids, and structured set piece routines. The Catenaccio tradition has evolved into modern compactness and zonal hybrid systems, making it the richest league for defensive AI analysis.",
+    "data_personality": "Serie A produces the lowest xG per game of any top-five league, reflecting the compactness and defensive organisation of its teams. Transition vulnerability metrics are the lowest in Europe. Set pieces account for a higher proportion of goals here than anywhere else, and compactness bounding boxes are tighter than in any other league.",
+    "high_metrics": ["Set piece goal %", "Defensive compactness", "Man-to-man hybrid frequency", "Tactical fouls per game", "Defensive line discipline"],
+    "low_metrics": ["xG per game", "Progressive carries", "Transition speed", "Open-play chance creation"],
+    "key_teams": [
+      {
+        "name": "Inter Milan",
+        "badge": "⚫🔵",
+        "why": "The 3-5-2 system benchmark. Under Conte and Inzaghi, Inter's compactness bounding boxes and wing-back heatmaps are the reference case for shape-detection AI models studying Italian football."
+      },
+      {
+        "name": "Napoli",
+        "badge": "🔵",
+        "why": "Conte's arrival brought the most extreme defensive compactness in the league. Their transition vulnerability metrics dropped to near zero, making Napoli under Conte a perfect defensive AI case study."
+      },
+      {
+        "name": "AC Milan",
+        "badge": "🔴⚫",
+        "why": "The most analytically progressive club in Italy. Milan have invested heavily in data infrastructure and their high-press system produces the most PL-like pressing metrics in Serie A."
+      }
+    ],
+    "analytics_landscape": "Serie A has historically been less analytics-driven than the PL or Bundesliga, but investment is growing. AC Milan's partnership with Elliott Management brought a more data-driven culture, and Roma and Juventus have expanded their analytics departments. The league's defensive complexity makes it a rich but underexplored dataset for AI research.",
+    "ai_agent_angle": "Serie A is the best league for training defensive AI agents. The compactness, set piece sophistication, and hybrid marking systems mean an agent must model spatial relationships at finer granularity than in faster leagues. If you want your agent to understand defensive shape, train it on Serie A data.",
+    "fun_fact": "Set pieces account for over 30% of Serie A goals, the highest rate of any top-five league. The average Serie A team allows 0.3 fewer xG per game than the equivalent Premier League side."
+  },
+  {
+    "name": "Ligue 1",
+    "country": "France",
+    "flag": "🇫🇷",
+    "founded": 1932,
+    "teams": 18,
+    "tagline": "A talent production line where individual brilliance defines every team metric",
+    "tactical_identity": "Ligue 1 is the most athletically dominated of the top-five leagues, defined by pace and individual quality rather than collective tactical systems. PSG's dominance creates extreme statistical distortion, but the league produces more elite forwards per season than any other, making it the key dataset for individual player profiling and talent identification.",
+    "data_personality": "Ligue 1 produces the widest performance gap between top and bottom of any major league, distorting aggregate statistics significantly. Sprint speed records are broken here more often than elsewhere. Pressing intensity and tactical structure are generally lower than in the PL or Bundesliga, making team-level metrics less reliable for cross-league comparison.",
+    "high_metrics": ["Top sprint speeds", "Individual dribble success %", "Talent production index", "Physical intensity (top teams)", "Individual shot quality (PSG)"],
+    "low_metrics": ["PPDA (lower pressing than PL)", "Tactical complexity (outside top 3)", "Defensive compactness (mid-table)"],
+    "key_teams": [
+      {
+        "name": "Paris Saint-Germain",
+        "badge": "🔵🔴",
+        "why": "The most extreme statistical outlier in European football. PSG's talent concentration distorts every Ligue 1 aggregate metric. Their individual player profiles, particularly with Mbappé's sprint data, are unparalleled case studies for individual impact modelling."
+      },
+      {
+        "name": "Monaco",
+        "badge": "🔴⚪",
+        "why": "The best talent identification case study in Europe. Monaco's recruitment model, which found Mbappé, Lemar, and Bernardo Silva at low cost, is the template for AI-driven scouting in undervalued markets."
+      },
+      {
+        "name": "Lyon",
+        "badge": "🔵⚪",
+        "why": "The most consistent producer of elite midfield talent in France. Their academy data and player development tracking model has been studied as an example of long-term value generation."
+      }
+    ],
+    "analytics_landscape": "Ligue 1 is the least analytics-mature of the top-five leagues at a structural level, though PSG have significantly invested in performance data technology. Monaco's recruitment success drew analytics attention to the league, and several French clubs now work with StatsBomb and Opta for player analysis. The league's role as a talent export hub makes it valuable for scouting AI applications.",
+    "ai_agent_angle": "Ligue 1 is the best league for individual player profiling and scouting AI agents. The wide talent gap and high volume of emerging players means similarity models trained here transfer well to other leagues. Monaco's recruitment strategy is the clearest real-world example of an AI-driven scouting pipeline producing consistent value.",
+    "fun_fact": "Ligue 1 exports more players to the Premier League than any other league in the world. Kylian Mbappé's recorded top speed of 38 km/h, set in a Ligue 1 match, remains the fastest ball-carrying speed ever officially recorded in top-level football."
+  }
+]

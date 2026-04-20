@@ -1,0 +1,358 @@
+{
+  "phases": [
+    {
+      "id": "in_possession",
+      "name": "In Possession",
+      "description": "How a team organises, circulates, and progresses the ball to create goal-scoring opportunities.",
+      "concepts": [
+        {
+          "name": "Positional Play (Juego de Posición)",
+          "definition": "A philosophy of occupying all five vertical pitch corridors simultaneously so that every pass has a receiver in every zone. The goal is not to chase the ball but to pin the opponent's shape and exploit the gaps that appear when they try to close one corridor.",
+          "tactical_notes": "Pep Guardiola's defining system. Requires players to hold positions even without the ball. The 4-3-3 becomes a 3-2-5 in possession, both centre-backs split wide, the pivot drops between them, and the fullbacks invert into half-spaces or push high as extra attackers.",
+          "agent_context": {
+            "detectable_via": "StatsBomb event data: pass networks, player average positions per phase, zone occupation heatmaps. Look for balanced spread across all 5 corridors during possession sequences.",
+            "key_metrics": [
+              "pass network centrality",
+              "zone occupation rate",
+              "ball circulation time per zone",
+              "progressive pass %%"
+            ],
+            "prompt_hint": "Given a sequence of pass events, identify whether a team is maintaining positional discipline across all 5 vertical corridors or collapsing into central clusters."
+          }
+        },
+        {
+          "name": "Half-Spaces",
+          "definition": "The two zones between the central corridor and the wide corridors on each side of the pitch. Neither the centre-back nor the full-back naturally owns this zone, making it the most dangerous area to receive the ball facing goal.",
+          "tactical_notes": "Inverted wingers, attacking midfielders, and inverted fullbacks are deployed specifically to exploit half-spaces. A half-space run at pace with the ball is one of the hardest defensive problems to solve because it requires two defenders to commit simultaneously.",
+          "agent_context": {
+            "detectable_via": "Divide pitch into 5 vertical corridors. Half-spaces = zones 2 and 4. Count ball receptions, progressive carries, and shots originating from these zones.",
+            "key_metrics": [
+              "half-space reception rate",
+              "xG from half-space entries",
+              "progressive carries through zones 2 & 4",
+              "shots from half-space"
+            ],
+            "prompt_hint": "Identify passes and carries that enter the half-space zones and evaluate how often they lead to shot or goal-scoring opportunities."
+          }
+        },
+        {
+          "name": "Build-Up Shape Transformations",
+          "definition": "The way a team's defensive formation morphs into a different attacking shape once possession is secured. A 4-3-3 out of possession often becomes a 3-2-5 or 2-3-5 in possession through positional rotations rather than substitutions.",
+          "tactical_notes": "Key movements: fullbacks invert into half-spaces or push forward as wingers; one or both centre-backs step wider to create a back-3; the holding midfielder drops between the CBs to form a 3-man base. The shape printed on the team sheet is the defensive shape, the possession shape is what matters for analysis.",
+          "agent_context": {
+            "detectable_via": "Track average player positions during possession phases vs. non-possession phases. Use event sequences tagged by possession phase to compute positional centroids per player.",
+            "key_metrics": [
+              "positional shift magnitude per player",
+              "fullback inversion rate",
+              "defensive line width in possession",
+              "pivot depth in build-up"
+            ],
+            "prompt_hint": "Compare player average positions during build-up sequences (first 5 passes after GK) vs. high-press sequences to detect shape transformation patterns."
+          }
+        },
+        {
+          "name": "Third-Man Combinations",
+          "definition": "A passing pattern where Player A passes to Player B, who is immediately pressed, and the ball is quickly moved to Player C (the third man) who has space because the press followed A→B. The third man is the actual target; the second man is the decoy.",
+          "tactical_notes": "Used heavily to bypass pressing traps. Requires pre-scanning, the third man must already know where to position before the pass to the second man is made. Barcelona's tiki-taka relied on this pattern constantly through Busquets and Xavi.",
+          "agent_context": {
+            "detectable_via": "Identify sequences where a pass is followed within 2 seconds by a pressure event and then another pass to a third player. StatsBomb pressure and pass events with timestamps.",
+            "key_metrics": [
+              "third-man combination completion rate",
+              "time between B→C pass under pressure",
+              "space gained per third-man combination"
+            ],
+            "prompt_hint": "Find pass sequences where pass A→B is followed by a pressure on B within 1.5 seconds, and B completes a pass to C. Measure the average space gained between A's position and C's position."
+          }
+        },
+        {
+          "name": "Breaking Compact Blocks",
+          "definition": "Strategies for unlocking a low or mid defensive block, a team that sits in two compact banks of four with little space between the lines. Standard pressing and quick passing are less effective; specific patterns are needed.",
+          "tactical_notes": "Key methods: (1) wide overloads + cutbacks into the box, (2) switching play quickly to stretch the block horizontally before it resets, (3) patient circulation until a gap opens, (4) long-range shots to force the block to push up, (5) set pieces as the primary route to goal.",
+          "agent_context": {
+            "detectable_via": "Identify matches where the opponent's defensive block height is low (average defensive line below 35m). Analyse pass patterns, crossing rates, and shot locations in these games.",
+            "key_metrics": [
+              "crossing rate vs low blocks",
+              "switches of play per 90",
+              "shot distance distribution",
+              "set piece xG fraction"
+            ],
+            "prompt_hint": "For matches where opponent PPDA is high (passive defending), analyse how the attacking team attempts to create chances, classify attempts as cutback, switch, long shot, or set piece."
+          }
+        },
+        {
+          "name": "Set Piece Design",
+          "definition": "Pre-designed routines for corners, free kicks, and throw-ins. Modern analytics has shown set pieces account for roughly 30% of all goals, making set piece coaching one of the highest-ROI investments in professional football.",
+          "tactical_notes": "Corner routines use blockers, near-post flicks, and zonal decoys. Free kicks use walls, dummies, and disguised shooters. Data teams now cluster historical set piece outcomes to design new routines and scout opponent weaknesses.",
+          "agent_context": {
+            "detectable_via": "Isolate set piece event sequences in StatsBomb data. Cluster by delivery zone, receiver position, and outcome. Track which routines generate the highest xG per attempt.",
+            "key_metrics": [
+              "set piece xG per attempt",
+              "corner conversion rate",
+              "free kick shot frequency",
+              "set piece goals as %% of total goals"
+            ],
+            "prompt_hint": "Filter all corner and direct free kick sequences. For each, record delivery location, first receiver position, and outcome. Identify which positional patterns generate the highest shot probability."
+          }
+        }
+      ]
+    },
+    {
+      "id": "out_of_possession",
+      "name": "Out of Possession",
+      "description": "How a team defends without the ball, from high pressing to deep defensive blocks, and the tactical principles that govern each approach.",
+      "concepts": [
+        {
+          "name": "Press Triggers",
+          "definition": "Specific, pre-agreed moments that signal every player to initiate a coordinated press simultaneously. Without triggers, pressing becomes individual and easily bypassed. With triggers, the press is a team weapon.",
+          "tactical_notes": "Common triggers: (1) a back pass to the goalkeeper, (2) the ball played to a centre-back's weak foot, (3) a heavy touch by the ball carrier, (4) a lateral pass in the opponent's defensive third. All 10 outfield players must read and react to the trigger within 1–2 seconds.",
+          "agent_context": {
+            "detectable_via": "StatsBomb pressure events. Identify the event immediately before a pressure cluster begins, back pass, weak-foot reception, GK in possession. Measure press intensity following each trigger type.",
+            "key_metrics": [
+              "press success rate per trigger type",
+              "PPDA following trigger",
+              "ball recovery rate after press",
+              "time to first pressure after trigger"
+            ],
+            "prompt_hint": "For each pressure sequence in the defensive third, identify the preceding event type (back pass, GK ball, etc.) and measure whether the press led to ball recovery within 5 seconds."
+          }
+        },
+        {
+          "name": "Cover Shadows",
+          "definition": "The technique of positioning your body between a potential pass receiver and the ball carrier so that the receiver is in your 'shadow', effectively removed from the passing options without physically marking them.",
+          "tactical_notes": "A pressing midfielder using cover shadows can simultaneously pressure the ball AND block 2–3 passing lanes. It requires the pressing player to be slightly side-on rather than facing the ball directly. Klopp's Liverpool was the masterclass. Henderson and Fabinho covered entire midfield zones with body orientation alone.",
+          "agent_context": {
+            "detectable_via": "Estimate cover shadow coverage using player positions + ball location. For each potential receiver, check if a defender's position intersects the line between ball and receiver. Requires freeze frame / tracking data.",
+            "key_metrics": [
+              "passing lanes blocked per defensive action",
+              "opponent pass completion into covered zones",
+              "progressive passes bypassing cover shadows"
+            ],
+            "prompt_hint": "Using freeze frame data at the moment of a pass, calculate how many potential receivers are in a cover shadow. Correlate this with pass difficulty and completion rate."
+          }
+        },
+        {
+          "name": "PPDA (Passes Per Defensive Action)",
+          "definition": "The number of passes the opponent is allowed to complete before a team makes a defensive action (tackle, interception, foul, or ball recovery). A low PPDA means the team presses aggressively. A high PPDA means the team sits deep.",
+          "tactical_notes": "PPDA < 8 = high press. PPDA 8–12 = mid press. PPDA > 12 = low block / passive defence. Context matters: a team may have a low overall PPDA but a high PPDA in their own half (pressing high but dropping when needed).",
+          "agent_context": {
+            "detectable_via": "Count opponent passes in the defensive team's own half before any defensive action. PPDA = passes allowed / defensive actions. Calculate per match, per half, and per phase.",
+            "key_metrics": [
+              "PPDA overall",
+              "PPDA in own half",
+              "PPDA in opponent half",
+              "PPDA change over match time"
+            ],
+            "prompt_hint": "Calculate PPDA for each 15-minute interval of a match to detect how a team's pressing intensity changes over time, and whether it correlates with match state (winning vs. losing)."
+          }
+        },
+        {
+          "name": "Compactness",
+          "definition": "The degree to which a team keeps its defensive lines close together both vertically (distance between defensive and attacking lines) and horizontally (width of the defensive block). Compact teams are hard to play through; non-compact teams have gaps between lines.",
+          "tactical_notes": "Elite defensive teams maintain vertical compactness of 25–30m between their deepest and highest outfield players. Horizontal compactness means wingers tuck in to narrow the block. The trade-off: compactness defends the central zones but concedes wide areas.",
+          "agent_context": {
+            "detectable_via": "Using tracking data or average positions, compute the bounding box of all 10 outfield defenders during out-of-possession phases. Vertical compactness = max Y - min Y. Horizontal = max X - min X.",
+            "key_metrics": [
+              "defensive block height",
+              "defensive block width",
+              "inter-line distance",
+              "compactness score (area of defensive bounding box)"
+            ],
+            "prompt_hint": "For each defensive sequence, calculate the area of the defensive bounding box. Compare compact teams (small area) vs. non-compact teams (large area) and their shot concession rates."
+          }
+        },
+        {
+          "name": "Defensive Line Height Trade-offs",
+          "definition": "The average depth at which the defensive line sits. A high line (close to halfway) compresses space but is vulnerable to balls played in behind. A low line is safe from pace but surrenders space and invites pressure.",
+          "tactical_notes": "High line requires fast centre-backs and a coordinated offside trap. Bielsa's Leeds played a notoriously high line that created huge transitions both ways. Low block teams (Atletico Madrid under Simeone) accept conceding possession but defend the vital space in front of goal ruthlessly.",
+          "agent_context": {
+            "detectable_via": "Measure the average Y-position of the last defensive line player during out-of-possession phases. Compare against goals conceded from in-behind runs vs. goals conceded from build-up play.",
+            "key_metrics": [
+              "average defensive line height (m from goal)",
+              "offsides won per 90",
+              "in-behind run threat created against",
+              "xG conceded from counterattacks"
+            ],
+            "prompt_hint": "Segment matches by defensive line height. For each segment, compare xG conceded from direct balls vs. xG conceded from positional play to identify the risk profile of high vs. low lines."
+          }
+        },
+        {
+          "name": "Man-to-Man vs Zonal Hybrid Systems",
+          "definition": "Pure man-marking (one defender assigned to one attacker) and pure zonal marking (defenders own areas not players) are both rare in modern football. Most teams use hybrids: zonal structure with man-marking triggers in danger zones.",
+          "tactical_notes": "Hybrid systems typically use zonal marking in open play but switch to man-marking on set pieces in the penalty area. Some teams use man-marking triggers when the opponent has a specific dangerous player. The confusion between the two systems is a primary cause of set-piece goals.",
+          "agent_context": {
+            "detectable_via": "Track defender-attacker proximity during out-of-possession phases. If a defender consistently tracks one specific attacker across zones, it is man-marking. If defenders hold zones and pick up whoever enters, it is zonal.",
+            "key_metrics": [
+              "defender-specific attacker distance variance",
+              "zone ownership coverage",
+              "set piece goals from marking breakdown"
+            ],
+            "prompt_hint": "For each defensive sequence, identify whether defenders are tracking specific attackers or holding positional zones. Flag sequences where a defender is pulled from their zone and a gap is created."
+          }
+        }
+      ]
+    },
+    {
+      "id": "transition_to_attack",
+      "name": "Transition to Attack",
+      "description": "The moments immediately after winning the ball, exploiting opponent disorganisation before they can recover defensive shape.",
+      "concepts": [
+        {
+          "name": "Counter-Attack Typology",
+          "definition": "Counter-attacks are not all the same. They range from direct (immediate vertical passes, 1–3 touches) to delayed (circulate briefly to draw defenders before releasing) to recycled (win the ball, lose it, win it again and then attack). Each type exploits a different defensive vulnerability.",
+          "tactical_notes": "Direct counters exploit a high defensive line caught on the wrong side of the ball. Delayed counters work against teams that drop quickly, take an extra second to let them over-commit. Recycled counters are common in possession-heavy teams that regain the ball multiple times in quick succession.",
+          "agent_context": {
+            "detectable_via": "Identify ball-winning events followed by progressive sequences. Classify by: time from recovery to shot, number of passes, distance covered. Direct = shot within 10s, ≤3 passes. Delayed = 10–20s, 4–6 passes.",
+            "key_metrics": [
+              "counter-attack shots per 90",
+              "time from recovery to shot",
+              "xG per counter-attack type",
+              "counter-attack success rate by pass count"
+            ],
+            "prompt_hint": "After each ball recovery in the opponent's half, classify the subsequent sequence as direct, delayed, or recycled counter. Compare xG generated per type to identify which counter style is most effective for a given team."
+          }
+        },
+        {
+          "name": "The 6-Second Rule",
+          "definition": "Jürgen Klopp's principle that the 6 seconds immediately after losing possession are the most dangerous for the opponent, and the best time to press. If you can regain the ball within 6 seconds, the opponent has no time to organise.",
+          "tactical_notes": "This is both a defensive principle (Gegenpressing) and a transition principle. In a positive transition context: if you win the ball and opponents are disorganised, you have approximately 6 seconds to exploit that disorganisation before they recover. After 6 seconds, the advantage disappears.",
+          "agent_context": {
+            "detectable_via": "Timestamp ball recovery events. Measure outcomes of attacks initiated within 6 seconds vs. after 6 seconds. Compare xG generated in both windows.",
+            "key_metrics": [
+              "xG from transitions within 6 seconds",
+              "goal rate from 6-second transitions",
+              "recovery rate within 6 seconds"
+            ],
+            "prompt_hint": "For all transitions from defence to attack, split sequences by whether the first shot or key pass occurred within 6 seconds of ball recovery. Calculate xG per sequence for each window."
+          }
+        },
+        {
+          "name": "Carry vs Pass Decision in Transition",
+          "definition": "When winning the ball in transition, the ball carrier must decide instantly: dribble forward to draw defenders and create space for teammates, or pass immediately to a runner in space. The wrong decision turns a 3v2 into a 2v3.",
+          "tactical_notes": "Carry is better when: the ball carrier has speed advantage and space ahead, teammates are not yet in optimal positions, or the pass option is risky. Pass is better when: a teammate is in a more advanced position, the ball carrier is under immediate pressure, or a direct pass eliminates multiple defenders.",
+          "agent_context": {
+            "detectable_via": "In transition sequences, identify the first action after ball recovery, carry or pass. For each, measure the resulting xT (Expected Threat) change. Use freeze frame data to assess how many defenders were beaten.",
+            "key_metrics": [
+              "xT change per carry in transition",
+              "xT change per pass in transition",
+              "carry success rate under pressure",
+              "pass vs carry transition outcome rate"
+            ],
+            "prompt_hint": "Compare the xT gained per action (carry vs pass) during the first 3 actions of a transition sequence. Identify which player positions and pitch zones favour carrying over passing in transition."
+          }
+        },
+        {
+          "name": "Numbers-Up Exploitation",
+          "definition": "When winning the ball, a team temporarily has more attackers than the opponent has defenders (e.g. 3v2, 4v3). The skill is to recognise this situation instantly and execute before it disappears.",
+          "tactical_notes": "Numbers-up situations last 2–4 seconds on average. They require pre-agreement on which player carries, which player makes the underlapping run, and which provides the wide option. Teams that train structured transition patterns exploit numbers-up situations far more effectively than teams that react instinctively.",
+          "agent_context": {
+            "detectable_via": "At the moment of ball recovery, count attackers ahead of the ball vs. defenders goal-side of the ball in the same pitch zone. Flag 3v2, 4v3 and 2v1 situations. Measure conversion rate.",
+            "key_metrics": [
+              "numbers-up creation rate per 90",
+              "numbers-up conversion to shot %%",
+              "xG per numbers-up transition",
+              "duration of numbers-up window"
+            ],
+            "prompt_hint": "Using freeze frame or tracking data, identify moments after ball recovery where the attacking team has a numerical advantage in the forward zone. Calculate conversion rate and xG for these sequences."
+          }
+        },
+        {
+          "name": "xT Gained in Transition",
+          "definition": "Expected Threat (xT) quantifies how dangerous a ball position is, the probability that a team will score within the next few actions from that location. xT gained in transition measures how much threat a team generates from the moment of ball recovery to the end of the transition sequence.",
+          "tactical_notes": "A ball won in your own defensive third has low xT. A ball carried or passed into the penalty area has high xT. The xT gained in a single transition can be used to compare how effectively different players or teams convert defensive actions into attacking danger.",
+          "agent_context": {
+            "detectable_via": "Apply xT model (Karun Singh's open-source model or StatsBomb's possession value model) to each event in a transition sequence. Sum the xT delta from recovery to end of sequence.",
+            "key_metrics": [
+              "xT at ball recovery location",
+              "xT at end of transition",
+              "delta xT per transition",
+              "average xT gain per transition type"
+            ],
+            "prompt_hint": "For each transition sequence, apply the xT model to the start and end event. Calculate the xT delta. Rank players by average xT gained per transition to identify the most dangerous transition initiators."
+          }
+        }
+      ]
+    },
+    {
+      "id": "transition_to_defence",
+      "name": "Transition to Defence",
+      "description": "The critical seconds after losing possession, how teams reorganise to prevent counter-attacks and recover defensive shape.",
+      "concepts": [
+        {
+          "name": "Gegenpressing (Counter-Press)",
+          "definition": "The immediate, coordinated pressing of the opponent within 1–3 seconds of losing the ball. Rather than retreating to a defensive shape, the team attacks the ball in the precise moment the opponent is least organised to deal with pressure.",
+          "tactical_notes": "Klopp's term from his Borussia Dortmund era. The logic: the opponent just received an unexpected ball, their players are still in transition, and pressing immediately exploits their disorganisation. A successful Gegenpressing sequence either wins the ball back instantly or forces a foul/long ball that resets possession.",
+          "agent_context": {
+            "detectable_via": "Identify ball-loss events followed within 3 seconds by a pressure event from the same team. Track rate of immediate ball recoveries (within 5 seconds of loss) vs. delayed recoveries.",
+            "key_metrics": [
+              "immediate ball recovery rate (< 5s)",
+              "PPDA in first 5s after loss",
+              "Gegenpressing success rate",
+              "xG conceded from sequences without Gegenpressing"
+            ],
+            "prompt_hint": "After each ball loss event, detect whether a pressure is applied within 3 seconds. Classify sequences as Gegenpressed vs. non-Gegenpressed and compare xG conceded in each case."
+          }
+        },
+        {
+          "name": "Strategic Fouling",
+          "definition": "The deliberate use of a tactical foul to stop a counter-attack when a defender cannot win the ball cleanly. The foul sacrifices a free kick (and possibly a yellow card) to prevent a high-probability goal-scoring opportunity.",
+          "tactical_notes": "Most valuable in the wide areas of the middle third, far enough from goal that the free kick is less dangerous than the counter-attack would have been. High-risk if done inside the penalty area (penalty) or if the player already has a yellow card. Data teams now model 'foul value', the expected xG saved vs. xG conceded from the resulting set piece.",
+          "agent_context": {
+            "detectable_via": "Identify foul events in transition sequences (within 6 seconds of a ball-loss event). Classify by pitch zone and match state. Compare xG of the counter-attack trajectory vs. xG of the resulting free kick.",
+            "key_metrics": [
+              "tactical foul rate per transition conceded",
+              "xG saved per tactical foul",
+              "yellow card cost per tactical foul zone",
+              "foul location distribution"
+            ],
+            "prompt_hint": "For each foul committed in a transition context, estimate the xG of the counter-attack trajectory at the moment of the foul. Compare this to the xG value of the resulting free kick. Calculate net xG saved per tactical foul."
+          }
+        },
+        {
+          "name": "Recovery Run Geometry",
+          "definition": "After losing possession, players not involved in the Gegenpressing must sprint back into defensive positions. The geometry of those runs, goal-side vs. ball-side, inside vs. outside, determines whether the defensive shape is restored before the opponent can exploit it.",
+          "tactical_notes": "Priority 1: get between the ball and the goal. Priority 2: get goal-side of your assigned opponent. Fullbacks who lose the ball attacking must sprint back on the inside (toward goal) not the outside, otherwise they leave a gap between themselves and the centre-backs. Wingers recover into midfield, not just their flank.",
+          "agent_context": {
+            "detectable_via": "Track player positions at ball-loss moment and at the moment the opponent reaches the final third. Measure: (1) which defenders are goal-side, (2) gap sizes between defensive lines, (3) time to defensive shape restoration.",
+            "key_metrics": [
+              "time to defensive shape restoration",
+              "goal-side positioning rate at next threat",
+              "gap between defensive lines during transition",
+              "xG conceded before shape restoration"
+            ],
+            "prompt_hint": "After a ball-loss event, measure the gap between the deepest and second-deepest defensive line at the moment the opponent's next progressive action occurs. Correlate gap size with xG conceded in the subsequent sequence."
+          }
+        },
+        {
+          "name": "Transition Vulnerability Metrics",
+          "definition": "Quantitative measures that identify how exposed a team is during negative transitions, the period between losing the ball and restoring defensive shape.",
+          "tactical_notes": "Key vulnerability indicators: goals conceded within 5 seconds of a ball loss, high PPDA in the team's own half (opponent passes through them easily), and a large drop in field tilt during negative transitions. Teams can identify which players, formations, or match contexts create the most transition exposure.",
+          "agent_context": {
+            "detectable_via": "Filter all goal concession events. Tag those that follow a ball-loss event within 10 seconds. Calculate PPDA in the team's own half specifically. Measure field tilt before and after transition events.",
+            "key_metrics": [
+              "goals conceded within 5s of ball loss",
+              "PPDA in own half",
+              "field tilt drop in negative transition",
+              "shots conceded per transition event"
+            ],
+            "prompt_hint": "For each goal conceded, determine whether it followed a ball-loss event within 10 seconds. Cluster these events by pitch zone of ball loss and player position to identify the team's transition vulnerability hot spots."
+          }
+        },
+        {
+          "name": "Counter-Press vs Drop into Shape",
+          "definition": "The real-time decision every team must make after losing the ball: press immediately (Gegenpressing) or drop into a defensive block and let the opponent come to you. The wrong choice at the wrong moment is one of the most common causes of goals at all levels.",
+          "tactical_notes": "Press immediately when: the team is in a compact block with nearby players to support, the opponent is disorganised, and the ball is in a non-threatening zone. Drop into shape when: players are isolated and outnumbered near the ball, the opponent has fast attackers in space, or the score situation demands caution. Match state matters, a team protecting a 1-0 lead in the 85th minute should rarely Gegenpresse.",
+          "agent_context": {
+            "detectable_via": "After each ball-loss, classify the team response as press (any pressure within 3 seconds) or drop (no pressure, player movement is goal-ward). Correlate decision with: match state, pitch zone, player positions, and outcome (xG conceded).",
+            "key_metrics": [
+              "press vs drop decision rate by match state",
+              "xG conceded per decision type",
+              "optimal decision accuracy by pitch zone",
+              "transition xG against by pressing strategy"
+            ],
+            "prompt_hint": "Build a decision model: given pitch zone of ball loss, match state, and number of supporting players within 5m, predict whether the optimal response is Gegenpressing or dropping. Validate against actual xG outcomes."
+          }
+        }
+      ]
+    }
+  ]
+}

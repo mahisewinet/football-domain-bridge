@@ -1,0 +1,450 @@
+{
+  "categories": [
+    {
+      "name": "Coaches",
+      "description": "Managers whose tactical systems generate the most analytically interesting data signatures, each style maps directly to measurable metrics.",
+      "people": [
+        {
+          "name": "Pep Guardiola",
+          "role": "Manager — Manchester City",
+          "flag": "🇪🇸",
+          "data_style": "Positional play architect. His teams produce the highest field tilt scores in world football, ultra-low PPDA, and the 4-3-3 → 3-2-5 build-up shape transformation in every match.",
+          "known_for": "Juego de Posición, occupying all five vertical corridors simultaneously to pin opponents and control space rather than just the ball.",
+          "key_metrics": [
+            "Field Tilt",
+            "PPDA",
+            "Progressive Passes",
+            "Build-Up Shape Transformations",
+            "Compactness"
+          ],
+          "ai_angle": "An AI agent analysing City looks for field tilt >65%, PPDA <7, and a pass network where the GK and fullbacks have high betweenness centrality, the fingerprint of Guardiola's inverted fullback system.",
+          "fun_fact": "City's average PPDA under Guardiola is consistently below 7, meaning opponents are allowed fewer than 7 passes before a defensive action in their own half."
+        },
+        {
+          "name": "Jürgen Klopp",
+          "role": "Manager — Former Liverpool / Now Germany NT",
+          "flag": "🇩🇪",
+          "data_style": "Gegenpressing engine. His teams show the highest counter-press success rate and most high turnovers per 90 of any elite manager, the 6-second rule made quantifiable. At Liverpool, he worked closely with Director of Research Ian Graham, whose data models identified Salah, Mané, Alisson, and Van Dijk before they became world-class.",
+          "known_for": "Gegenpressing, recovering the ball within 6 seconds of losing it, compressing the opponent's decision time to near zero before they can reorganise.",
+          "key_metrics": [
+            "PPDA",
+            "High Turnovers",
+            "xT Gained in Transition",
+            "Counter-Attack Typology",
+            "The 6-Second Rule"
+          ],
+          "ai_angle": "Detecting Klopp's press in event data means finding sequences where the team regains possession within 5–6 seconds in the opponent's half. The 6-second recovery window is directly measurable from StatsBomb timestamps.",
+          "fun_fact": "Liverpool under Klopp averaged over 40 high turnovers per match in their 2019/20 title season, a direct product of the club's data-driven recruitment, led by Ian Graham, which assembled the most analytically-constructed squad in Premier League history."
+        },
+        {
+          "name": "Mikel Arteta",
+          "role": "Manager — Arsenal",
+          "flag": "🇪🇸",
+          "data_style": "Press-trigger specialist and OBV optimiser. A former assistant to Pep Guardiola at Manchester City (2016–2019), Arteta absorbed Guardiola's positional principles before applying them at Arsenal with his own intensity-first twist. Arsenal's press is trigger-based, specific ball events launch coordinated pressing traps.",
+          "known_for": "Building one of the youngest high-press sides in the Premier League after serving as Guardiola's assistant at Man City, combining positional play with Klopp-style pressing intensity, and turning Bukayo Saka into one of the top OBV performers in the league.",
+          "key_metrics": [
+            "Press Triggers",
+            "PPDA",
+            "On-Ball Value (OBV)",
+            "Progressive Carries",
+            "Half-Spaces"
+          ],
+          "ai_angle": "Arsenal's press triggers are detectable in event data: a back-pass to GK or a weak-foot trap launches an immediate wave. AI agents can classify these trigger moments from pressure event sequences in StatsBomb data.",
+          "fun_fact": "Bukayo Saka and Leandro Trossard consistently rank top-5 in the Premier League for OBV per 90, a direct result of Arteta's positional system maximising each touch."
+        },
+        {
+          "name": "Roberto De Zerbi",
+          "role": "Manager — Former Brighton / Now Fiorentina",
+          "flag": "🇮🇹",
+          "data_style": "GK-as-outfielder build-up architect. His pass networks show the goalkeeper as a high-betweenness hub, a data signature no other manager produces consistently.",
+          "known_for": "Building possession from the goalkeeper with short passes, creating numerical superiority at the back to draw opponents out before playing through them.",
+          "key_metrics": [
+            "Build-Up Shape Transformations",
+            "Pass Networks",
+            "Progressive Passes",
+            "Field Tilt"
+          ],
+          "ai_angle": "In De Zerbi's pass networks, the GK node appears as a top-3 connector by betweenness centrality, almost unheard of in traditional football. This is the clearest single-metric signature of his system in event data.",
+          "fun_fact": "Brighton under De Zerbi had the highest GK pass completion rate in the Premier League, their GK played more short passes per game than most outfield players at other clubs."
+        },
+        {
+          "name": "Thomas Tuchel",
+          "role": "Manager — England NT / Former Bayern Munich, Chelsea & PSG",
+          "flag": "🇩🇪",
+          "data_style": "Defensive shape perfectionist. His teams show the tightest compactness bounding boxes and lowest transition vulnerability scores, with carefully drilled recovery run geometry. Appointed England NT manager in late 2024 after winning the Champions League with Chelsea in 2021.",
+          "known_for": "Building defensively airtight structures, his Chelsea side conceded just 13 goals in 19 Premier League games after he took over, the best rate in the league.",
+          "key_metrics": [
+            "Compactness",
+            "Recovery Run Geometry",
+            "Transition Vulnerability Metrics",
+            "Defensive Line Height Trade-offs"
+          ],
+          "ai_angle": "Tuchel's defensive shape produces an unusually small compactness bounding box. An AI agent can detect his system by measuring the average vertical and horizontal spread of defending players, his teams cluster tighter than any other top manager.",
+          "fun_fact": "Chelsea's xG against under Tuchel in the 2020/21 Champions League run was 3.4 across 6 knockout games, opponents could barely create shots, let alone quality ones."
+        },
+        {
+          "name": "Xabi Alonso",
+          "role": "Manager — Bayer Leverkusen",
+          "flag": "🇪🇸",
+          "data_style": "The unbeaten season architect. Leverkusen's 2023/24 Bundesliga season, 34 games unbeaten, produced a unique blend of high field tilt, aggressive pressing, and late-game resilience that no model had predicted.",
+          "known_for": "Going the entire 2023/24 Bundesliga season unbeaten, winning the title and DFB-Pokal. His system blends positional play in possession with a high counter-press out of it.",
+          "key_metrics": [
+            "Field Tilt",
+            "PPDA",
+            "Gegenpressing (Counter-Press)",
+            "Pass Networks",
+            "xT Gained in Transition"
+          ],
+          "ai_angle": "Leverkusen's late comeback data is analytically extraordinary, they scored the most injury-time goals in Bundesliga history that season. An AI agent modelling game state and momentum would flag their squeeze play in final minutes as a statistically unique pattern.",
+          "fun_fact": "Leverkusen went 51 competitive games unbeaten across all competitions in 2023/24, the longest unbeaten run in the history of any top European league."
+        },
+        {
+          "name": "Carlo Ancelotti",
+          "role": "Manager — Real Madrid",
+          "flag": "🇮🇹",
+          "data_style": "Counter-attack and transition master. Real Madrid under Ancelotti produce low possession numbers by elite standards but maximise xT gained in transition, their counter-attack efficiency ratio is the best in Europe.",
+          "known_for": "Pragmatic, player-first management, letting world-class players express themselves within a flexible structure that prioritises defensive solidity and lethal counter-attacking.",
+          "key_metrics": [
+            "Counter-Attack Typology",
+            "xT Gained in Transition",
+            "Numbers-Up Exploitation",
+            "Defensive Line Height Trade-offs"
+          ],
+          "ai_angle": "Ancelotti's Madrid are a fascinating AI case: low possession, low PPDA, yet elite outcomes. An AI agent would detect their system through transition xT efficiency, they convert ball recoveries to high-xG shots faster than any team in Europe.",
+          "fun_fact": "Ancelotti is the only manager to win the Champions League with three different clubs (Milan, Real Madrid twice), his 'anti-data' pragmatism consistently outperforms model predictions."
+        },
+        {
+          "name": "Antonio Conte",
+          "role": "Manager — Napoli / Former Tottenham, Inter Milan & Chelsea",
+          "flag": "🇮🇹",
+          "data_style": "Wing-back system specialist and compactness extremist. His 3-4-3 / 3-5-2 shapes produce the widest horizontal spread in possession and the tightest compactness out of it, a unique spatial data signature.",
+          "known_for": "Transforming clubs rapidly through intense pressing, disciplined defensive shape, and wing-backs who function as both wide defenders and attacking outlets simultaneously.",
+          "key_metrics": [
+            "Compactness",
+            "Man-to-Man vs Zonal Hybrid Systems",
+            "Progressive Carries",
+            "Transition Vulnerability Metrics"
+          ],
+          "ai_angle": "Conte's wing-back system creates a distinctive positional fingerprint: two players with heatmaps that span the full vertical length of their side of the pitch. AI shape-detection models can identify his system from player position clusters alone.",
+          "fun_fact": "Inter Milan under Conte in 2020/21 ran the most km per game of any Serie A champion in the previous decade, his systems are among the most physically demanding in world football."
+        },
+        {
+          "name": "Mauricio Pochettino",
+          "role": "Manager — Former Tottenham, PSG, Chelsea / Now USMNT",
+          "flag": "🇦🇷",
+          "data_style": "Premier League pressing pioneer. Pochettino brought gegenpressing principles to England before Klopp, producing the highest PPDA and press intensity scores at Tottenham from 2014–2019.",
+          "known_for": "Developing young players, building cohesive pressing units on small budgets, and his transformative spell at Tottenham that took them to a Champions League final.",
+          "key_metrics": [
+            "PPDA (Passes Per Defensive Action)",
+            "Press Triggers",
+            "Cover Shadows",
+            "Progressive Carries"
+          ],
+          "ai_angle": "Pochettino's Spurs were the template for high-press AI analysis in the Premier League, their PPDA data from 2015–2018 is used in research papers as the baseline for quantifying press intensity before dedicated press metrics existed.",
+          "fun_fact": "Tottenham under Pochettino maintained a PPDA below 9 for four consecutive Premier League seasons, at the time, no other club outside the top-3 had sustained that level of press intensity."
+        }
+      ]
+    },
+    {
+      "name": "Players",
+      "description": "Players whose on-pitch profiles are analytically fascinating, each one embodies a key data concept and produces metrics that tell a clear story.",
+      "people": [
+        {
+          "name": "Kevin De Bruyne",
+          "role": "Midfielder — Manchester City & Belgium",
+          "flag": "🇧🇪",
+          "data_style": "The xA king and pass network hub. De Bruyne consistently leads the Premier League in expected assists per 90 and appears as the dominant connector in City's pass network, remove him and the network fragments.",
+          "known_for": "Long-range passing range, through-ball precision, and an ability to find teammates in half-spaces before defenders can react.",
+          "key_metrics": [
+            "Expected Assists (xA)",
+            "Pass Networks",
+            "Progressive Passes",
+            "Half-Spaces"
+          ],
+          "ai_angle": "De Bruyne is the highest-betweenness node in City's pass network in nearly every match he plays. AI player similarity models consistently identify him as a one-of-one outlier, no other midfielder combines his pass volume, xA, and network centrality.",
+          "fun_fact": "De Bruyne's 2019/20 season xA of 0.30 per 90 is among the highest ever recorded in Premier League history, almost one chance created worth a goal every three games."
+        },
+        {
+          "name": "Erling Haaland",
+          "role": "Striker — Manchester City & Norway",
+          "flag": "🇳🇴",
+          "data_style": "The xG efficiency outlier. Haaland converts well above his expected goals, his shot map is almost entirely inside the six-yard box with extreme PSxG values, a data profile no other striker matches.",
+          "known_for": "Predatory movement into the box, elite sprint speed to exploit balls in behind a high defensive line, and a finishing technique that converts difficult chances.",
+          "key_metrics": [
+            "xG (Expected Goals)",
+            "Post-Shot xG (PSxG)",
+            "Defensive Line Height Trade-offs",
+            "Numbers-Up Exploitation"
+          ],
+          "ai_angle": "Haaland's shot location map is the most concentrated in the six-yard area of any elite striker. PSxG models love him, he consistently takes on shots from positions with 0.4+ xG. AI clustering algorithms immediately separate his profile from all other strikers.",
+          "fun_fact": "Haaland scored 36 Premier League goals in his first season, 16 more than the second highest scorer. His xG for the season was 24.4, meaning he outperformed expectation by nearly 12 goals."
+        },
+        {
+          "name": "Rodri",
+          "role": "Midfielder — Manchester City & Spain",
+          "flag": "🇪🇸",
+          "data_style": "The pivot engine. Rodri ranks among the top midfielders globally for OBV per 90 and is City's key defensive action source, his PPDA-driving press actions and press-resistant passing make him unmeasurably valuable.",
+          "known_for": "Positioning that nullifies attacks before they start, distribution that transitions defence to attack in one pass, and leadership of City's press structure.",
+          "key_metrics": [
+            "On-Ball Value (OBV)",
+            "PPDA (Passes Per Defensive Action)",
+            "Progressive Passes",
+            "Pass Networks"
+          ],
+          "ai_angle": "Rodri's OBV per 90 is consistently the highest of any defensive midfielder globally. An AI scouting agent looking for a 'Rodri replacement' would need to filter for players with positive OBV, high PPDA defensive actions, AND high pass network centrality, an extremely rare combination.",
+          "fun_fact": "City lost just 1 of 31 Premier League matches Rodri started in 2022/23, and 5 of the 7 he missed. His absence alone shifted City's win probability by over 25%."
+        },
+        {
+          "name": "Bukayo Saka",
+          "role": "Winger — Arsenal & England",
+          "flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+          "data_style": "The half-space progressive carrier. Saka's heatmap clusters in the right half-space, the most dangerous receiving zone in modern football. His dual threat of progressive carries and xA creation from wide is the ideal AI agent profiling case study.",
+          "known_for": "Driving from the right half-space with the ball, creating chances for others and converting his own, a complete attacking player who defends from the front.",
+          "key_metrics": [
+            "Expected Assists (xA)",
+            "Progressive Carries",
+            "Half-Spaces",
+            "Heat Maps"
+          ],
+          "ai_angle": "Saka's touch heatmap produces a distinct half-space cluster pattern. Player similarity models trained on progressive carries + xA from wide positions consistently rank him as the top inverted winger profile, a data archetype that AI agents use for scouting replacements.",
+          "fun_fact": "Saka ranked top-3 in the Premier League for both progressive carries and xA per 90 in 2022/23, only two other players in history have achieved that combination."
+        },
+        {
+          "name": "Virgil van Dijk",
+          "role": "Centre-back — Liverpool & Netherlands",
+          "flag": "🇳🇱",
+          "data_style": "The defensive analytics benchmark. Van Dijk enables Liverpool's high defensive line through elite aerial duel success and perfect recovery run geometry, his positioning data is used as the reference profile for CB analysis.",
+          "known_for": "Reading the game to intercept before needing to tackle, dominating aerials in both boxes, and the leadership that organises defensive lines.",
+          "key_metrics": [
+            "Recovery Run Geometry",
+            "Defensive Line Height Trade-offs",
+            "Compactness",
+            "Z-scores & Percentile Ranks"
+          ],
+          "ai_angle": "Van Dijk's defensive heatmap shows consistently goal-side positioning, the correct recovery geometry. AI CB profiling models use his metrics as the archetype: high aerial duel %, low dribbled-past rate, and high progressive pass completion.",
+          "fun_fact": "In the 2018/19 season Van Dijk was dribbled past just 0.3 times per 90, the lowest of any outfield player who played over 1,000 Premier League minutes."
+        },
+        {
+          "name": "Lamine Yamal",
+          "role": "Winger — Barcelona & Spain",
+          "flag": "🇪🇸",
+          "data_style": "The generational outlier flag. Yamal's progressive carry rate and dribble success at age 16–17 is statistically unprecedented. AI clustering algorithms flag his profile as a category-one outlier with no comparable historical precedent at his age.",
+          "known_for": "Taking on defenders from wide positions with elite close control, creating goals and assists in high-pressure Champions League and tournament football.",
+          "key_metrics": [
+            "Progressive Carries",
+            "Expected Assists (xA)",
+            "Half-Spaces",
+            "Heat Maps"
+          ],
+          "ai_angle": "Yamal's age-adjusted data profile resembles a young Messi signature, extreme dribble success + high xA from wide positions. Age-adjusted percentile rank models consistently place him 99th in both categories, an almost impossible combination for a teenager.",
+          "fun_fact": "Yamal became the youngest scorer in European Championship history at Euro 2024, aged 17 years and 24 days, while recording the highest dribble success rate of any outfield player in the tournament."
+        },
+        {
+          "name": "Trent Alexander-Arnold",
+          "role": "Fullback / Midfielder — Liverpool & England",
+          "flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+          "data_style": "The fullback who broke the position's data profile. Trent's progressive pass rate and xA from right-back is unprecedented, his pass network centrality rivals central midfielders, not defenders.",
+          "known_for": "Delivering inch-perfect crosses and through balls from fullback, often appearing as an advanced playmaker rather than a traditional wide defender.",
+          "key_metrics": [
+            "Progressive Passes",
+            "Expected Assists (xA)",
+            "Pass Networks",
+            "Set Piece Design"
+          ],
+          "ai_angle": "Trent's positional data creates a classification problem for AI models, his heatmap, pass volume, and xA all cluster him with attacking midfielders, not fullbacks. He's a prime example of why position-based filtering is insufficient for modern player profiling.",
+          "fun_fact": "In 2019/20, Trent registered 13 Premier League assists, the most ever by a defender in a single Premier League season, surpassing a record that had stood since 2002."
+        },
+        {
+          "name": "Mohamed Salah",
+          "role": "Winger — Liverpool & Egypt",
+          "flag": "🇪🇬",
+          "data_style": "Sustained xG and xA efficiency over six consecutive elite seasons, an almost unique combination of goal-scoring volume and chance creation from the right wing that no model predicted when Liverpool signed him.",
+          "known_for": "Cutting inside from the right onto his left foot to shoot, generating high-xG shots from the right half-space with machine-like consistency.",
+          "key_metrics": [
+            "xG (Expected Goals)",
+            "Expected Assists (xA)",
+            "Heat Maps",
+            "Half-Spaces",
+            "Progressive Carries"
+          ],
+          "ai_angle": "Salah's heatmap shows a laser-focused hot zone in the right half-space angled toward the far post, the same patch of pitch, every game. AI shot quality models trained on his data consistently predict high PSxG from this zone because defenders know and still can't stop it.",
+          "fun_fact": "Ian Graham's data model at Liverpool identified Salah from his Roma data as a statistically undervalued winger in 2017. Liverpool paid £36m and he became a generational player. Salah has recorded 20+ Premier League goal contributions in six consecutive seasons, validating one of football's most famous data-driven signings."
+        },
+        {
+          "name": "Pedri",
+          "role": "Midfielder — Barcelona & Spain",
+          "flag": "🇪🇸",
+          "data_style": "The pass network anchor for a new generation. Pedri's touch volume, pass completion under pressure, and network centrality at age 20–21 mirror the prime Xavi/Iniesta data profiles that defined possession football.",
+          "known_for": "Finding pockets between the lines, receiving under pressure and turning quickly, and orchestrating Barcelona's build-up as the primary ball-playing hub.",
+          "key_metrics": [
+            "Pass Networks",
+            "Progressive Passes",
+            "Field Tilt",
+            "Build-Up Shape Transformations"
+          ],
+          "ai_angle": "Pedri's pass network centrality is the highest of any midfielder under 22 in Europe's top five leagues. AI systems trained on historical Barcelona midfield data flag his profile as a Xavi-era template match, a rare case where a player's data signature mirrors a historical legend.",
+          "fun_fact": "Pedri played 73 matches across all competitions in 2020/21 at age 18, the most of any player in Europe's top five leagues that season, including the Euros and Olympics."
+        },
+        {
+          "name": "Kylian Mbappé",
+          "role": "Forward — Real Madrid & France",
+          "flag": "🇫🇷",
+          "data_style": "Transition and sprint data king. Mbappé's xT gained in counter-attack sequences is the highest of any forward in world football, his speed turns ordinary recoveries into high-xG situations before defences can reorganise.",
+          "known_for": "Explosive acceleration making him the fastest player with the ball in world football, combining elite finishing with world-class dribbling in open-space transitions.",
+          "key_metrics": [
+            "xT Gained in Transition",
+            "Counter-Attack Typology",
+            "Numbers-Up Exploitation",
+            "xG (Expected Goals)"
+          ],
+          "ai_angle": "Mbappé's transition data is an AI edge case: his sprint speed means standard possession-sequence models undervalue his contributions because the time-window from recovery to shot is shorter than for any other player. Custom time-decay functions are needed to capture his impact.",
+          "fun_fact": "Mbappé's top recorded speed with the ball is 38 km/h, faster than Usain Bolt's average 100m pace, and he reached it during open play in a Ligue 1 match."
+        }
+      ]
+    },
+    {
+      "name": "Analysts & Innovators",
+      "description": "The people and organisations who built the frameworks, tools, and datasets that underpin modern football analytics, ranked by their direct impact on the field.",
+      "people": [
+        {
+          "name": "StatsBomb",
+          "role": "Data Company — Event Data Provider",
+          "flag": "🌐",
+          "data_style": "The deepest football event data layer available. StatsBomb 360 captures freeze frames, the positions of all visible players at every event, enabling spatial analysis impossible with standard event data.",
+          "known_for": "Open-source data releases on GitHub, the 360 freeze-frame dataset, PSxG, OBV, and setting the de-facto event data schema standard for the industry.",
+          "key_metrics": [
+            "StatsBomb Open Data",
+            "Post-Shot xG (PSxG)",
+            "On-Ball Value (OBV)",
+            "Event Data vs Tracking Data"
+          ],
+          "ai_angle": "StatsBomb's open data on GitHub is the primary free training dataset for football AI models. Their event schema (with pressure, carry, freeze_frame fields) is the data structure AI agents are built around. Start here for any football ML project.",
+          "fun_fact": "StatsBomb's open data includes complete event-level data for all Women's World Cups, FA Women's Super League seasons, and La Liga seasons, over 4,000 matches freely available."
+        },
+        {
+          "name": "Ted Knutson",
+          "role": "Founder & CEO — StatsBomb",
+          "flag": "🇺🇸",
+          "data_style": "Pioneer of the radar chart as a player profiling tool and co-developer of the xG model at StatsBomb. His work turned raw event data into the visual language of modern analytics.",
+          "known_for": "Making football analytics accessible through visualisation, the StatsBomb radar and percentile rank reports are now the industry standard for player profiling.",
+          "key_metrics": [
+            "Radar Charts",
+            "Z-scores & Percentile Ranks",
+            "xG (Expected Goals)",
+            "StatsBomb Open Data"
+          ],
+          "ai_angle": "Knutson's radar chart framework is directly implemented in AI player profiling systems. The StatsBomb event schema he helped design is the primary data structure for training football AI models.",
+          "fun_fact": "The StatsBomb radar uses percentile ranks rather than raw values. Knutson's insight that context-normalised data is far more useful than absolute numbers for comparing players across leagues."
+        },
+        {
+          "name": "Ian Graham",
+          "role": "Former Director of Research — Liverpool FC",
+          "flag": "🇬🇧",
+          "data_style": "The blueprint for AI-assisted recruitment. Graham's quantitative models at Liverpool, working under Jürgen Klopp's management, identified Mohamed Salah, Sadio Mané, Alisson, and Virgil van Dijk as undervalued before they became world-class stars, directly fuelling Champions League and Premier League titles.",
+          "known_for": "Running one of football's most advanced analytics departments under Klopp at Liverpool, translating complex ML models into recruitment decisions. His collaboration with Klopp, data science meeting elite coaching, became the template for how clubs should integrate analytics.",
+          "key_metrics": [
+            "Player Similarity & Clustering",
+            "Z-scores & Percentile Ranks",
+            "xG (Expected Goals)",
+            "Expected Assists (xA)"
+          ],
+          "ai_angle": "Graham's work is the real-world proof case for AI scouting. His player similarity and clustering models are the direct predecessors of modern AI recruitment tools, finding high-percentile players in undervalued leagues before their price rises.",
+          "fun_fact": "Graham's model identified Mohamed Salah from Roma data as an undervalued winger before most clubs were interested. Liverpool paid £36m and he became a generational player."
+        },
+        {
+          "name": "Sarah Rudd",
+          "role": "Former Arsenal Head of Analytics / Principal Researcher — Microsoft",
+          "flag": "🇬🇧",
+          "data_style": "Pioneer of pitch control modelling and Markov chain value models. Her work at Arsenal was among the first to mathematically value off-ball movement, a concept that now underpins xT and OBV.",
+          "known_for": "Presenting 'A Framework for Tactical Analysis and Individual Offensive Production Assessment in Soccer Using Markov Chains', one of the most influential papers in football analytics.",
+          "key_metrics": [
+            "Pitch Control Models",
+            "Voronoi Diagrams / Space Control",
+            "xT Gained in Transition",
+            "On-Ball Value (OBV)"
+          ],
+          "ai_angle": "Rudd's Markov chain model is the mathematical ancestor of xT and OBV, both metrics used by AI agents to evaluate the value of actions beyond just shots. Her framework allows agents to assign credit for off-ball runs and positioning.",
+          "fun_fact": "Rudd's 2011 paper predates most commercial xG models by several years, she was solving the 'value of actions' problem before it became mainstream."
+        },
+        {
+          "name": "David Sumpter",
+          "role": "Professor of Applied Mathematics — Uppsala University / Founder, Friends of Tracking / Co-founder, Twelve Football",
+          "flag": "🇬🇧",
+          "data_style": "Mathematical modeller who brought rigorous academic methods to football analytics and founded the Friends of Tracking YouTube channel. His book Soccermatics translated topology, game theory, and network analysis into football language, the entry point for most data scientists entering the field.",
+          "known_for": "Soccermatics (2016), the book that proved football could be understood through mathematics. Also co-founded Twelve Football, a commercial analytics company applying his research to real club decisions.",
+          "key_metrics": [
+            "Pass Networks",
+            "Pitch Control Models",
+            "xT Gained in Transition",
+            "Heat Maps",
+            "Player Similarity & Clustering"
+          ],
+          "ai_angle": "Sumpter's network centrality and pressing models from Soccermatics are directly implementable as AI agent tools. His Twelve Football work on player valuation uses the same clustering and similarity approaches that underpin modern AI scouting systems.",
+          "fun_fact": "Sumpter founded the Friends of Tracking YouTube channel which grew into the most-cited open-source football analytics education resource. Soccermatics and FoT content together have been referenced in over 200 academic papers."
+        },
+        {
+          "name": "Friends of Tracking",
+          "role": "Research & Education Collective — YouTube / GitHub",
+          "flag": "🌐",
+          "data_style": "The primary open-source education resource for football data science, founded by David Sumpter. Their tutorials, contributed by Sumpter, Javier Fernández, William Spearman, Laurie Shaw, and others, cover xT, pass networks, tracking data, pressure models, and pitch control, all with Python code.",
+          "known_for": "Making cutting-edge football analytics research accessible through high-quality video tutorials and open-source Jupyter notebooks. Founded by David Sumpter alongside contributors from Liverpool FC, FC Barcelona, and Harvard.",
+          "key_metrics": [
+            "xT Gained in Transition",
+            "Event Data vs Tracking Data",
+            "Pass Networks",
+            "Heat Maps",
+            "Pitch Control Models"
+          ],
+          "ai_angle": "Friends of Tracking notebooks are the fastest path from zero to building football AI agents. Their xT model implementation and pass network tutorials are directly reusable as AI agent tools, the code is production-ready for agent development.",
+          "fun_fact": "David Sumpter's Soccermatics book and the associated Friends of Tracking content have been cited in over 200 academic papers on football analytics."
+        },
+        {
+          "name": "Javier Fernández",
+          "role": "Lead Data Scientist — FC Barcelona / Friends of Tracking Contributor",
+          "flag": "🇪🇸",
+          "data_style": "Deep learning specialist who models football as spatial action sequences. A key contributor to the Friends of Tracking YouTube channel, he also led data science at FC Barcelona, giving him a unique position bridging academic research with elite club application. His VAEP framework assigns value to every on-ball action using a neural network trained on event sequences.",
+          "known_for": "VAEP (Valuing Actions by Estimating Probabilities), a deep learning model that scores every action by computing how it changes the probability of scoring and conceding. Co-authored with Jesse Davis at KU Leuven.",
+          "key_metrics": [
+            "VAEP (Value of Actions)",
+            "Pitch Control Models",
+            "Ball Interception Probability",
+            "Event Data vs Tracking Data",
+            "xT Gained in Transition"
+          ],
+          "ai_angle": "VAEP is literally an AI model at its core, a neural network that outputs a credit-assignment score per action in a sequence. Fernández's work is the closest football analytics has come to reinforcement-learning-style value functions, making it directly relevant for building football AI agents.",
+          "fun_fact": "Fernández contributed several Friends of Tracking tutorials on deep learning for football while simultaneously working as FC Barcelona's lead data scientist, making him one of the few analysts to publish open-source research while applying it at one of the world's biggest clubs."
+        },
+        {
+          "name": "William Spearman",
+          "role": "Head of Research — Hudl / Former Data Scientist — Liverpool FC / Friends of Tracking Contributor",
+          "flag": "🇬🇧",
+          "data_style": "Physics-based pitch control modelling. At Liverpool FC, he worked alongside Director of Research Ian Graham, together forming one of the most analytically advanced football departments ever assembled. He also contributed to the Friends of Tracking channel, making his spatial models open and reproducible. His time-to-intercept model computes which player reaches any pitch location first.",
+          "known_for": "'Beyond Expected Goals', a seminal 2018 paper demonstrating that pitch control models built from tracking data predict match outcomes better than event-level xG alone. His model is the foundation of most commercial pitch control products.",
+          "key_metrics": [
+            "Pitch Control Models",
+            "Event Data vs Tracking Data",
+            "Voronoi Diagrams / Space Control",
+            "Defensive Line Height Trade-offs"
+          ],
+          "ai_angle": "Spearman's pitch control model defines the spatial environment layer for football AI agents, who controls which zone, and when. Physics-first models give AI agents interpretable state representations rather than opaque embeddings, which is critical for explainable tactical analysis.",
+          "fun_fact": "Spearman worked at Liverpool FC during the Klopp era alongside Ian Graham, the club's two analytical pillars produced both the data-driven recruitment that won a Premier League title and Champions League, and the pitch control research that became the foundation of modern spatial analytics."
+        },
+        {
+          "name": "Laurie Shaw",
+          "role": "Data Scientist / Researcher — Harvard University",
+          "flag": "🇬🇧",
+          "data_style": "Statistical analysis of pressing and defensive shape using tracking data. Shaw's FoT tutorials translated raw GPS coordinates into actionable pressing metrics, making tracking data accessible to analysts without a specialist spatial statistics background.",
+          "known_for": "FoT tutorial series on measuring press intensity from tracking data, defensive shape quantification, and bridging the gap between raw positional data and football-meaningful insights, all with open-source Python code.",
+          "key_metrics": [
+            "PPDA (Passes Per Defensive Action)",
+            "Compactness",
+            "Heat Maps",
+            "Event Data vs Tracking Data"
+          ],
+          "ai_angle": "Shaw's tracking-data tutorials show AI agents how to use player position arrays as input features, moving beyond event sequences to full spatial state. His defensive shape analysis, measuring team compactness in real time, provides the 'environment state' representation that football agents need.",
+          "fun_fact": "Shaw's FoT tutorial on extracting pressing metrics without GPS, using standard event data as a spatial proxy, became one of the most-watched videos in the FoT series, watched by thousands of data scientists entering football analytics."
+        }
+      ]
+    }
+  ]
+}

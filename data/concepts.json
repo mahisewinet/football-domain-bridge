@@ -1,0 +1,318 @@
+{
+  "categories": [
+    {
+      "id": "core_metrics",
+      "name": "Core Metrics",
+      "description": "The foundational quantitative measures every football data scientist must understand before building any model or agent.",
+      "concepts": [
+        {
+          "name": "xG (Expected Goals)",
+          "definition": "The probability that a shot results in a goal, based on historical data about similar shots. A value of 0.76 means shots from that position/context score 76% of the time. xG is the single most important metric in modern football analytics.",
+          "data_features": [
+            "shot location (x, y)",
+            "distance to goal",
+            "shot angle",
+            "body part",
+            "assist type",
+            "header flag",
+            "under pressure flag",
+            "shot technique"
+          ],
+          "visualization_type": "diagram",
+          "match_example": "A tap-in from 3m out has xG≈0.76. A long-range effort from 30m has xG≈0.03. A penalty has xG≈0.79.",
+          "agent_prompt": "Filter StatsBomb event data for type.name='Shot'. For each shot extract location, distance from goal centre, shot angle, body_part, and under_pressure. Fit a logistic regression on outcome='Goal' to build an xG model. Evaluate using calibration curves and Brier score."
+        },
+        {
+          "name": "Post-Shot xG (PSxG)",
+          "definition": "An xG value calculated AFTER the shot is taken, based on where on the goal frame the ball was aimed. Unlike pre-shot xG, PSxG accounts for shot placement, a shot aimed at the top corner has high PSxG even from a difficult position. Used primarily to evaluate goalkeeper shot-stopping.",
+          "data_features": [
+            "shot_end_location (x, y, z)",
+            "goalkeeper position",
+            "shot placement zone",
+            "xG (pre-shot baseline)"
+          ],
+          "visualization_type": "diagram",
+          "match_example": "Alisson consistently saves shots with PSxG higher than his goals conceded, a positive PSxG−GA differential indicates elite shot-stopping.",
+          "agent_prompt": "For each shot event, extract shot_end_location to find where on the goal the ball was aimed. Divide the goal frame into zones (6 cells: top-left, top-centre, top-right, bottom-left, bottom-centre, bottom-right). Calculate historical goal rate per zone to build PSxG. For goalkeeper analysis: sum PSxG conceded minus actual goals conceded per match."
+        },
+        {
+          "name": "Expected Assists (xA)",
+          "definition": "The xG value of the shot that a pass directly led to. xA measures the quality of chance creation, a pass that leads to a 0.45 xG shot gets credited with xA=0.45, regardless of whether a goal was scored. It separates creative quality from luck.",
+          "data_features": [
+            "pass end location",
+            "shot from pass xG",
+            "pass technique",
+            "through ball flag",
+            "switch flag"
+          ],
+          "visualization_type": "youtube",
+          "match_example": "Kevin De Bruyne regularly accumulates xA>12 per season, far above his actual assists, because his passes consistently create high-quality chances that teammates miss.",
+          "agent_prompt": "Join pass events to subsequent shot events within the same possession sequence. The xA for each pass = the xG of the shot it directly created. Aggregate per player per 90 minutes. Compare xA to actual assists to identify unlucky creators (xA >> assists) and lucky ones (assists >> xA)."
+        },
+        {
+          "name": "On-Ball Value (OBV)",
+          "definition": "A possession value model developed by StatsBomb that assigns a score to every on-ball action based on how much it increases or decreases the team's probability of scoring or conceding. Unlike xG, OBV values ALL actions, passes, carries, dribbles, defensive actions, not just shots.",
+          "data_features": [
+            "all on-ball event types",
+            "event location before/after",
+            "outcome (success/fail)",
+            "possession state"
+          ],
+          "visualization_type": "youtube",
+          "match_example": "A line-breaking through-ball by Pedri might have OBV=+0.06 (increases scoring probability). A misplaced pass in dangerous area might have OBV=−0.04.",
+          "agent_prompt": "Use StatsBomb's OBV values from their open data (included in events as obv_total_net). Aggregate OBV per player per action type per 90 minutes. Build an agent that identifies which players add most value through passing vs carrying vs pressing. Compare OBV profiles across similar positions."
+        }
+      ]
+    },
+    {
+      "id": "ball_progression",
+      "name": "Ball Progression",
+      "description": "Metrics that capture how effectively a team or player advances the ball toward the opponent's goal.",
+      "concepts": [
+        {
+          "name": "Progressive Passes",
+          "definition": "A pass that moves the ball at least 10 yards (StatsBomb definition: reduces distance to goal by at least 1/3) towards the opponent's goal. The most important passing metric for identifying players who break defensive lines rather than just circulating the ball.",
+          "data_features": [
+            "pass start location",
+            "pass end location",
+            "progressive distance",
+            "pass height",
+            "recipient location"
+          ],
+          "visualization_type": "diagram",
+          "match_example": "Toni Kroos averaged 12+ progressive passes per 90, consistently the highest in Europe's top midfielders. A pass from own half to the final third is almost always progressive.",
+          "agent_prompt": "For each pass event, calculate distance_to_goal_start and distance_to_goal_end. If (distance_to_goal_start - distance_to_goal_end) / distance_to_goal_start > 0.33, classify as progressive. Count progressive passes per player per 90 minutes, filtering for players with >500 minutes played."
+        },
+        {
+          "name": "Progressive Carries",
+          "definition": "A ball carry that advances the ball at least 10 yards towards the opponent's goal, OR a carry that ends in the penalty area. Identifies players who beat defenders with pace or skill rather than passing.",
+          "data_features": [
+            "carry start location",
+            "carry end location",
+            "carry distance",
+            "under pressure flag",
+            "carry duration"
+          ],
+          "visualization_type": "diagram",
+          "match_example": "Mohamed Salah's runs from the right half-space consistently qualify as progressive carries, starting at ~x=80 and ending in or near the penalty area.",
+          "agent_prompt": "Filter event data for type.name='Carry'. Calculate carry_distance = distance between start and end location. Classify as progressive if (start_distance_to_goal - end_distance_to_goal) > 9.14m or if carry ends inside penalty area. Visualise progressive carry endpoints on a pitch heatmap to identify dominant zones per player."
+        },
+        {
+          "name": "Field Tilt",
+          "definition": "The percentage of total attacking actions (shots + on-target actions + touches in the final third) that occur in a team's attacking final third, as a share of BOTH teams' attacking actions in the same match. Field Tilt above 50% means you are dominating territorial possession.",
+          "data_features": [
+            "touch locations per team",
+            "shot locations",
+            "final third entry events",
+            "possession sequence zones"
+          ],
+          "visualization_type": "diagram",
+          "match_example": "Manchester City vs Burnley: City may have Field Tilt of 78%, meaning 78% of all final-third actions in that game were by City. The raw possession % was 73% but Field Tilt captures territorial dominance more accurately.",
+          "agent_prompt": "Count all touch events for both teams in the attacking final third (x > 80 in StatsBomb coordinates). Field Tilt = home_final_third_touches / (home + away final_third_touches). Track this per 15-minute window to detect momentum shifts during a match."
+        }
+      ]
+    },
+    {
+      "id": "spatial_analytics",
+      "name": "Spatial Analytics",
+      "description": "Techniques that use player and ball positions to understand space, movement, and territorial control.",
+      "concepts": [
+        {
+          "name": "Voronoi Diagrams / Space Control",
+          "definition": "A Voronoi diagram divides the pitch into regions where each player is the closest person to any given point. The area of a player's Voronoi region represents how much space they control. Teams with better spatial distribution create larger combined Voronoi area in dangerous zones.",
+          "data_features": [
+            "player xy coordinates (tracking data)",
+            "team assignments",
+            "pitch dimensions",
+            "timestamp"
+          ],
+          "visualization_type": "diagram",
+          "match_example": "When a team presses high, their Voronoi cells in the opponent's half shrink, indicating reduced space control per player. A 2v1 creates a large Voronoi region for the single defender.",
+          "agent_prompt": "Using tracking data, extract all player positions at a given frame. Apply scipy.spatial.Voronoi to compute Voronoi regions. Calculate the total pitch area controlled by each team. Track how team Voronoi control changes during transition sequences. Compare space control before and after a press trigger fires."
+        },
+        {
+          "name": "Heat Maps",
+          "definition": "A density visualisation showing where a player or team is most frequently active. Created using Kernel Density Estimation (KDE) over all touch or action locations. Heat maps reveal positional tendencies, preferred zones, and off-ball movement patterns.",
+          "data_features": [
+            "touch/action locations (x, y)",
+            "action type filter",
+            "time period filter",
+            "player or team aggregation"
+          ],
+          "visualization_type": "diagram",
+          "match_example": "Busquets's heat map showed extreme central concentration, almost entirely between the two penalty areas, confirming his role as a positional midfielder rather than a box-to-box player.",
+          "agent_prompt": "Extract all touch/carry/pass events for a player. Apply 2D Gaussian KDE over (x, y) locations. Normalise the density to [0,1]. Use mplsoccer's kdeplot function to render on pitch. To compare two players, render side-by-side with matching colour scales. Identify the top 3 zones by density for an agent description of positional style."
+        },
+        {
+          "name": "Pass Networks",
+          "definition": "A graph visualisation drawn on a pitch where each node is a player (positioned at their average location during possession phases) and each edge represents pass volume between pairs of players. Node size = touches. Edge width = pass frequency. Reveals team shape and the most important passing relationships.",
+          "data_features": [
+            "pass events with passer and recipient",
+            "player average positions",
+            "pass count per pair",
+            "touches per player"
+          ],
+          "visualization_type": "diagram",
+          "match_example": "Liverpool's pass network under Klopp shows high-weight edges between the centre-backs and Fabinho, and between Fabinho and the wide forwards, confirming the direct GK→CB→pivot→winger build-up structure.",
+          "agent_prompt": "Filter passes that are completed. Group by (passer_id, recipient_id) and count. Compute average (x, y) position per player during possession phases. Draw nodes at average positions, sized by touches. Draw edges for pairs with >5 passes, width proportional to count. Identify the top 5 passing pairs and the player with highest pass network centrality (betweenness)."
+        }
+      ]
+    },
+    {
+      "id": "data_sources",
+      "name": "Data Sources",
+      "description": "Understanding the data providers, formats, and structures used in professional football analytics.",
+      "concepts": [
+        {
+          "name": "Event Data vs Tracking Data",
+          "definition": "Event data records discrete actions (passes, shots, tackles) with locations and outcomes, roughly 1,500–2,500 events per match. Tracking data records every player's (x, y) position 25 times per second, roughly 3.6 million data points per match. Event data is widely available; tracking data is expensive and rare.",
+          "data_features": [
+            "event type, location, outcome (event)",
+            "player_id, x, y, timestamp (tracking)",
+            "possession sequences (event)",
+            "velocity, acceleration (tracking)"
+          ],
+          "visualization_type": "youtube",
+          "match_example": "With event data you can calculate xG and pass networks. With tracking data you can model pitch control, off-ball runs, and pressing distances, things invisible in event data.",
+          "agent_prompt": "When building an AI agent, first determine whether you have event or tracking data. For event data: structure around action sequences and location-based metrics. For tracking data: add velocity, acceleration, and spatial control features. StatsBomb 360 freeze frames partially bridge the gap, use them for pressure calculations and off-ball position at the moment of an event."
+        },
+        {
+          "name": "StatsBomb Open Data",
+          "definition": "StatsBomb provides free event data for select competitions (FIFA World Cup, FA Women's Super League, Messi's La Liga seasons, Euro finals, etc.) via their GitHub repository. Their format includes unique features: 360 freeze frames (positions of all visible players at event moment), pressure events, and detailed pass/shot attributes.",
+          "data_features": [
+            "statsbombpy library",
+            "events DataFrame",
+            "360 freeze frames",
+            "lineups",
+            "match metadata"
+          ],
+          "visualization_type": "youtube",
+          "match_example": "The StatsBomb open data includes every match from the 2018 and 2022 FIFA World Cups, all of Messi's La Liga matches at Barcelona, and multiple women's competitions, all free via statsbombpy.",
+          "agent_prompt": "Install statsbombpy. Use sb.competitions() to list available datasets. Use sb.matches(competition_id, season_id) to get matches. Use sb.events(match_id) to load event data. Use sb.frames(match_id) for 360 data. Build an agent that automatically queries the right competition and match based on natural language input like 'show me Messi's xG in the 2015/16 La Liga season'."
+        },
+        {
+          "name": "Wyscout / Opta Data Models",
+          "definition": "Wyscout (now Hudl) and Opta (now Stats Perform) are the two dominant commercial data providers. They differ significantly in taxonomy, coordinate systems, and event granularity. Wyscout uses a 100×100 coordinate grid; Opta uses 100×100 yards. Neither has the depth of StatsBomb's custom attributes, but both cover far more competitions.",
+          "data_features": [
+            "event taxonomy differences",
+            "coordinate system (Wyscout: 100x100, Opta: 100x100 yards)",
+            "competition coverage",
+            "API access patterns"
+          ],
+          "visualization_type": "youtube",
+          "match_example": "A pass labelled 'key pass' in Wyscout may not directly correspond to the same concept in Opta's taxonomy, data model translation is a real engineering challenge when switching providers.",
+          "agent_prompt": "When ingesting Wyscout data, normalise coordinates to metres using the actual pitch dimensions. Map Wyscout event types to a standardised taxonomy (e.g. both providers' 'tackle' events may differ in whether aerial duels are included). Build a data normalisation layer before any analytics pipeline so your agent logic is provider-agnostic."
+        }
+      ]
+    },
+    {
+      "id": "player_evaluation",
+      "name": "Player Evaluation",
+      "description": "Methods for comparing, ranking, and profiling players using data, the core task of football scouting analytics.",
+      "concepts": [
+        {
+          "name": "Radar Charts",
+          "definition": "A polar chart showing a player's percentile scores across multiple metrics simultaneously. Each axis represents one metric; the filled polygon shows the player's profile. Made famous by Ted Knutson and StatsBomb, radar charts allow instant visual comparison of player archetypes.",
+          "data_features": [
+            "metric list (5–10 per position)",
+            "per-90 values",
+            "percentile rank within position+league cohort",
+            "player metadata"
+          ],
+          "visualization_type": "diagram",
+          "match_example": "A winger radar might show: xG per 90, progressive carries, successful dribbles, xA, pressing actions. A player who scores high on all axes is an elite all-round winger.",
+          "agent_prompt": "Select 6–8 metrics relevant to the player's position. Calculate per-90 values filtered by players with >900 minutes in the same position and league tier. Convert to percentile ranks (0–100). Use matplotlib's polar plot or mplsoccer's radar utilities to render. Build an agent that auto-selects metrics by position and generates a natural language summary of the player's profile based on their radar shape."
+        },
+        {
+          "name": "Player Similarity & Clustering",
+          "definition": "Using machine learning to group players with similar statistical profiles or find the closest statistical matches to a target player. PCA or UMAP reduces high-dimensional stats to 2D for visualisation; K-means or DBSCAN clusters similar players. Used heavily in scouting to find affordable replacements.",
+          "data_features": [
+            "per-90 stats vector per player",
+            "position filter",
+            "minutes threshold",
+            "PCA / UMAP components",
+            "cluster labels"
+          ],
+          "visualization_type": "youtube",
+          "match_example": "When Liverpool sold Sadio Mané, a player similarity model helped identify Cody Gakpo and Luis Díaz as statistical near-matches, same half-space running patterns, similar progressive carry and pressing numbers.",
+          "agent_prompt": "Build a player feature matrix (N players × M metrics, all per-90, z-score normalised). Apply PCA to reduce to 10 components. Use cosine similarity to find top-10 closest players to a query player. Apply k-means (k=8–12) to cluster all players into archetypes. Build an agent: given a player name and budget, return the 5 most similar players playing in a cheaper league."
+        },
+        {
+          "name": "Z-scores & Percentile Ranks",
+          "definition": "Normalisation techniques that make raw statistics comparable across different contexts. A z-score measures how many standard deviations above or below the mean a player is. A percentile rank (0–100) shows what fraction of the comparison cohort the player outperforms. Both are essential before comparing players across positions, leagues, or eras.",
+          "data_features": [
+            "raw metric values",
+            "cohort mean and std dev",
+            "minutes played filter",
+            "position group",
+            "league tier"
+          ],
+          "visualization_type": "diagram",
+          "match_example": "A striker scoring 0.6 xG/90 in the Championship has a z-score of +2.1 in that league but only +0.8 in the Premier League, showing why raw numbers must always be league-normalised.",
+          "agent_prompt": "For each metric, compute mean and std across all players in the same position group with >900 minutes. Z-score = (player_value - cohort_mean) / cohort_std. Percentile = scipy.stats.percentileofscore(cohort_values, player_value). Always store cohort definition (league, season, position, minutes threshold) alongside the normalised values. Build an agent that flags when a player's z-score changes significantly between seasons."
+        }
+      ]
+    },
+    {
+      "id": "defensive_analytics",
+      "name": "Defensive Analytics",
+      "description": "Data methods for measuring and understanding defensive actions, transitions, and territorial control.",
+      "concepts": [
+        {
+          "name": "Ball Recoveries",
+          "definition": "A ball recovery occurs when a player gains possession of a loose ball, not through a tackle or interception, but by simply being first to a 50/50. High recovery counts indicate active pressing teams that win second balls. Recovery location (own half vs opponent half) distinguishes defensive blocks from high-press teams.",
+          "data_features": [
+            "recovery event location (x, y)",
+            "recovery team",
+            "type: loose ball vs contested",
+            "possession sequence outcome after recovery"
+          ],
+          "visualization_type": "diagram",
+          "match_example": "Klopp's Liverpool averaged 35+ ball recoveries per match in their peak pressing seasons, of which over 40% were in the opponent's half, indicating aggressive high-press effectiveness.",
+          "agent_prompt": "Filter events for type.name='Ball Recovery'. Split by pitch third: defensive (x<40), middle (40≤x≤80), attacking (x>80). Calculate recovery rate per third per 90 minutes. Build an agent that compares a team's recovery profile against league average to classify their defensive style: reactive (high own-third recoveries) vs proactive (high opponent-third recoveries)."
+        },
+        {
+          "name": "High Turnovers",
+          "definition": "A high turnover (or high regain) is a ball recovery made in the opponent's half, typically within 40m of the opponent's goal. They are the most dangerous type of recovery, the opponent is immediately exposed and the defensive shape hasn't reformed. High turnover rate is the best single metric for measuring press effectiveness.",
+          "data_features": [
+            "ball recovery location (x > 60)",
+            "time from recovery to shot",
+            "recovery outcome (shot/no shot)",
+            "PPDA in final third"
+          ],
+          "visualization_type": "diagram",
+          "match_example": "Brighton under De Zerbi engineered 4–5 high turnovers per match through deliberate pressing traps, their set-up in the opponent's half forced defenders into rushed clearances that Brighton immediately recovered.",
+          "agent_prompt": "Filter ball recoveries where x_location > 60 (opponent half, near final third). Calculate: (1) high turnovers per 90, (2) % that lead to a shot within 10 seconds, (3) xG generated from high turnovers per 90. Build an agent that identifies which pressing triggers produce the most high turnovers for a given team."
+        },
+        {
+          "name": "Pitch Control Models",
+          "definition": "A computational model that estimates, for every point on the pitch at a given moment, the probability that each team can control the ball if it were passed there. Unlike Voronoi (which only uses distance), pitch control models incorporate player velocity, acceleration, and reaction time, giving a more realistic view of dynamic space.",
+          "data_features": [
+            "player xy positions (tracking)",
+            "player velocities",
+            "reaction time parameter",
+            "pitch grid resolution",
+            "timestep"
+          ],
+          "visualization_type": "diagram",
+          "match_example": "During a counter-attack, the pitch control map shows red space opening behind the defensive line, the pitch control model detects the 'window' before defenders can recover, which event data alone would miss.",
+          "agent_prompt": "Implement the Fernandez-Bornn (2018) or Spearman (2018) pitch control model using tracking data. Create a 120×80 grid. For each cell, compute the probability each team would reach the ball first given current velocities. Use this to identify passing lanes with >60% team control. Build an agent that flags 'dangerous space' opening behind the last defensive line in real time."
+        },
+        {
+          "name": "Goalkeeper Analytics (PSxG)",
+          "definition": "Goalkeeper performance is best measured by comparing Post-Shot xG (PSxG) conceded vs actual goals conceded. PSxG−GA (PSxG minus Goals Against) measures shot-stopping ability independent of the shots faced. A positive value means the keeper is saving shots they statistically should concede, elite keepers have PSxG−GA of +5 to +10 per season.",
+          "data_features": [
+            "PSxG per shot faced",
+            "goals conceded",
+            "save percentage by zone",
+            "high claim success rate",
+            "sweeper keeper actions"
+          ],
+          "visualization_type": "youtube",
+          "match_example": "Alisson Becker's PSxG−GA was +8.4 in 2021/22, meaning he prevented roughly 8 extra goals compared to an average keeper facing the same shots. David De Gea's PSxG−GA was −6.1 the same season.",
+          "agent_prompt": "For each goalkeeper, sum PSxG across all shots faced. Subtract actual goals conceded. Normalise per 90 minutes. Rank all keepers in the league by PSxG−GA. Build an agent that also analyses keeper distribution (launch %, avg pass length) to produce a dual profile: shot-stopper vs sweeper-keeper classification."
+        }
+      ]
+    }
+  ]
+}
